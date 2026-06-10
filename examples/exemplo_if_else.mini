@@ -1,0 +1,15 @@
+// Exemplo de if/else com booleanos e operadores logicos
+var idade = 20;
+var tem_documento = true;
+
+if (idade >= 18 and tem_documento) {
+    print("Entrada liberada");
+} else {
+    print("Entrada negada");
+}
+
+if (not false or idade < 18) {
+    print("Expressao logica verdadeira");
+} else {
+    print("Expressao logica falsa");
+}

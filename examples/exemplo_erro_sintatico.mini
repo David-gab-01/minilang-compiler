@@ -1,0 +1,3 @@
+// Exemplo com erro sintatico proposital: falta ponto e virgula
+var x = 10
+print(x);

@@ -1,0 +1,41 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{MiniLang: Compilador e Interpretador Didatico}
+\author{Projeto individual}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introducao}
+
+O projeto MiniLang implementa um compilador/interpretador didatico para uma linguagem imperativa simples. A linguagem suporta declaracao de variaveis, atribuicao, impressao, condicionais, lacos, numeros inteiros, numeros reais, strings, booleanos, comentarios de linha e operadores aritmeticos, relacionais e logicos.
+
+Antes da organizacao atual, o compilador estava concentrado em um unico arquivo funcional chamado \texttt{compiler.py}. A refatoracao apresentada neste relatorio manteve a logica existente e redistribuiu as responsabilidades em modulos especializados, sem alterar a sintaxe da linguagem MiniLang.
+
+\section{Arquitetura}
+
+A implementacao foi organizada em modulos Python para separar responsabilidades que originalmente estavam no arquivo unico. O modulo \texttt{tokens.py} define os tipos de tokens, palavras reservadas e a classe \texttt{Token}. O modulo \texttt{lexer.py} realiza a analise lexica. O modulo \texttt{parser.py} realiza a analise sintatica por descida recursiva e constroi a AST definida em \texttt{ast\_nodes.py}. O modulo \texttt{interpreter.py} percorre a AST e executa o programa usando a tabela de simbolos definida em \texttt{environment.py}.
+
+\section{Analise Lexica}
+
+O analisador lexico percorre o codigo-fonte caractere a caractere e produz tokens. Ele reconhece identificadores, palavras reservadas, numeros inteiros, numeros reais, strings, operadores, delimitadores e comentarios iniciados por \texttt{//}. Erros lexicos, como strings nao terminadas ou numeros mal formados, sao reportados com numero de linha.
+
+\section{Analise Sintatica}
+
+O parser utiliza descida recursiva. Cada nivel de precedencia de expressoes possui um metodo proprio, como expressoes logicas, comparacoes, soma/subtracao, multiplicacao/divisao, operadores unarios e primarios. As estruturas \texttt{if/else}, \texttt{while}, \texttt{for}, \texttt{print}, declaracao e atribuicao sao transformadas em nos de AST.
+
+\section{Interpretacao}
+
+O interpretador e do tipo tree-walking interpreter. Ele visita os nos da AST e executa cada comando. A classe \texttt{Environment} representa escopos encadeados, permitindo que blocos e lacos tenham escopos filhos que consultam variaveis declaradas em escopos superiores.
+
+\section{Conclusao}
+
+A refatoracao modular preserva a logica original e facilita manutencao, testes e apresentacao academica. A separacao entre lexer, parser, AST, ambiente, interpretador e CLI torna explicitas as fases classicas de um compilador didatico.
+
+\end{document}

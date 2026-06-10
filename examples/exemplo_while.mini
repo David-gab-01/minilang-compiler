@@ -1,0 +1,11 @@
+// Exemplo de while
+var contador = 5;
+var total = 0;
+
+while (contador > 0) {
+    print("contador = " + contador);
+    total = total + contador;
+    contador = contador - 1;
+}
+
+print("total = " + total);

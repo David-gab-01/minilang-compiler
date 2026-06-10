@@ -1,0 +1,9 @@
+// Exemplo de for
+var acumulado = 0;
+
+for (var i = 1; i <= 5; i = i + 1) {
+    acumulado = acumulado + i;
+    print("i = " + i);
+}
+
+print("acumulado = " + acumulado);
